@@ -4,6 +4,8 @@ import accountsServices.BankAccountService;
 import accountsServices.IBankAccountService;
 import accountsServices.decorators.BankAccountWithLoggerService;
 import accountsServices.decorators.BankAccountWithLoggerWithTimeService;
+import di.Container;
+import di.ContainerFactory;
 import notifier.ConsoleNotifierService;
 import person.AccountOwner;
 import person.AccountOwnerFactory;
@@ -19,36 +21,36 @@ import transfer.WithdrawTransferService;
 void main() {
     //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
     // to see how IntelliJ IDEA suggests fixing it.
-    AccountOwnerFactory accountOwnerFactory = new AccountOwnerFactory();
+    ContainerFactory containerFactory = new ContainerFactory();
+    Container container = containerFactory.createContainer();
 
-    AccountOwner accountOwner = accountOwnerFactory.createAccountOwner("Tomas", "Sedlacek");
-
+    AccountOwner accountOwner = container.accountOwnerService.createAccountOwner("Tomas", "Sedlacek");
     accountOwner.setLastName("Pokorny");
 
-    IBankAccountService bankAccountService = new BankAccountService();
-    IBankAccountService bankAccountWithLoggerService = new BankAccountWithLoggerService(bankAccountService);
-    IBankAccountService bankAccountWithLoggerWithTimeService = new BankAccountWithLoggerWithTimeService(bankAccountService);
-    IBankAccountService bankAccountWithLoggerAndTimeLoggerService = new BankAccountWithLoggerService(bankAccountWithLoggerWithTimeService);
+    IBankAccountService bankAccountService = container.bankAccountService;
+    IBankAccountService bankAccountWithLoggerService = container.bankAccountWithLoggerService;
+    IBankAccountService bankAccountWithLoggerWithTimeService = container.bankAccountWithLoggerWithTimeService;
+    IBankAccountService bankAccountWithLoggerAndTimeLoggerService = container.bankAccountWithLoggerAndTimeLoggerService;
 
-    ConsoleNotifierService NotifierService = new ConsoleNotifierService();
-    TransferLoggerService transferLoggerService = new TransferLoggerService();
+    ConsoleNotifierService notifierService = container.consoleNotifierService;
+    TransferLoggerService transferLoggerService = container.transferLoggerService;
 
-    DepositTransferService depositTransferService = new DepositTransferService(transferLoggerService);
-    WithdrawTransferService withdrawTransferService = new WithdrawTransferService(transferLoggerService);
-    TransferTransferService transferTransferService = new TransferTransferService(transferLoggerService);
+    DepositTransferService depositTransferService = container.depositTransferService;
+    WithdrawTransferService withdrawTransferService = container.withdrawTransferService;
+    TransferTransferService transferTransferService = container.transferTransferService;
 
-    NotifierService.notify("ORIGINAL");
-    BankAccount bankAccount = bankAccountService.createCurrentBankAccount(accountOwner, 500);
-    NotifierService.notify("======");
-    NotifierService.notify("LOGGER");
-    BankAccount studentAccount = bankAccountWithLoggerService.createStudentBankAccount(accountOwner, "DELTA", 500);
-    NotifierService.notify("======");
-    NotifierService.notify("TIME");
-    BankAccount savingAccount = bankAccountWithLoggerWithTimeService.createSavingBankAccount(accountOwner, 500);
-    NotifierService.notify("======");
-    NotifierService.notify("ALL");
-    BankAccount businessAccount = bankAccountWithLoggerAndTimeLoggerService.createBusinessBankAccount(accountOwner, 500);
-    NotifierService.notify("======");
+    notifierService.notify("ORIGINAL");
+    BankAccount bankAccount = container.bankAccountService.createCurrentBankAccount(accountOwner, 500);
+    notifierService.notify("======");
+    notifierService.notify("LOGGER");
+    BankAccount studentAccount = container.bankAccountService.createStudentBankAccount(accountOwner, "DELTA", 500);
+    notifierService.notify("======");
+    notifierService.notify("TIME");
+    BankAccount savingAccount = container.bankAccountService.createSavingBankAccount(accountOwner, 500);
+    notifierService.notify("======");
+    notifierService.notify("ALL");
+    BankAccount businessAccount = container.bankAccountService.createBusinessBankAccount(accountOwner, 500);
+    notifierService.notify("======");
 
 
     for (BankAccount account: bankAccountService.getBankAccounts()){
@@ -64,49 +66,49 @@ void main() {
         }
     }
 
-    NotifierService.notify("Simulace převodů.");
+    notifierService.notify("Simulace převodů.");
 
-    NotifierService.notify("Stav účtů před převody.");
-    NotifierService.notify("studentAccount.");
+    notifierService.notify("Stav účtů před převody.");
+    notifierService.notify("studentAccount.");
     printBalance(studentAccount);
-    NotifierService.notify("businessAccount.");
+    notifierService.notify("businessAccount.");
     printBalance(businessAccount);
 
     transferTransferService.transfer(studentAccount, businessAccount, 500);
 
-    NotifierService.notify("Stav účtů po převodech.");
+    notifierService.notify("Stav účtů po převodech.");
 
-    NotifierService.notify("studentAccount.");
+    notifierService.notify("studentAccount.");
     printBalance(studentAccount);
-    NotifierService.notify("businessAccount.");
+    notifierService.notify("businessAccount.");
     printBalance(businessAccount);
 
     transferTransferService.transfer(businessAccount, studentAccount, 500);
 
-    NotifierService.notify("Stav účtů po převodech.");
+    notifierService.notify("Stav účtů po převodech.");
 
-    NotifierService.notify("studentAccount.");
+    notifierService.notify("studentAccount.");
     printBalance(studentAccount);
-    NotifierService.notify("businessAccount.");
+    notifierService.notify("businessAccount.");
     printBalance(businessAccount);
 
-    NotifierService.notify("Vložení a vybrání z účtů.");
+    notifierService.notify("Vložení a vybrání z účtů.");
     withdrawTransferService.withdraw(businessAccount, 100);
     depositTransferService.deposit(studentAccount, 167);
 
-    NotifierService.notify("Výpis historie");
+    notifierService.notify("Výpis historie");
     transferLoggerService.printAllTransactions();
 
-    NotifierService.notify("XmlSerializace");
-    BankAccountSerializer bankAccountJacksonSerializer = new BankAccountJacksonSerializer();
+    notifierService.notify("XmlSerializace");
+    BankAccountSerializer bankAccountJacksonSerializer = container.bankAccountJacksonSerializer;
     String bankAccountXml = bankAccountJacksonSerializer.serialize(bankAccount);
     String bankAccountXmlAll = bankAccountJacksonSerializer.serializeAll(bankAccountService.getBankAccounts());
 
     IO.println(bankAccountXml);
     IO.println(bankAccountXmlAll);
 
-    NotifierService.notify("JSONSerializace");
-    BankAccountSerializer bankAccountJSONSerializer = new BankAccountGsonSerializer();
+    notifierService.notify("JSONSerializace");
+    BankAccountSerializer bankAccountJSONSerializer = container.bankAccountGsonSerializer;
     String bankAccountJSON = bankAccountJSONSerializer.serialize(bankAccount);
     String bankAccountJSONlAll = bankAccountJSONSerializer.serializeAll(bankAccountService.getBankAccounts());
 

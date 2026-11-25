@@ -10,7 +10,7 @@ public class AccountOwner {
 
     private String lastName;
 
-    public AccountOwner(String uuid,String name, String lastName) {
+    public AccountOwner(String uuid, String name, String lastName) {
         this.uuid = uuid;
         this.name = name;
         this.lastName = lastName;
@@ -26,5 +26,9 @@ public class AccountOwner {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    public String getLastName() {
+        return lastName;
     }
 }

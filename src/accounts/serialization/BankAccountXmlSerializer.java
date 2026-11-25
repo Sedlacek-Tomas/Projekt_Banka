@@ -5,7 +5,11 @@ import accounts.BankAccount;
 import java.util.List;
 
 public class BankAccountXmlSerializer implements BankAccountSerializer {
-    BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
+    private final BankAccountSerializeFactory bankAccountSerializeFactory;
+    public BankAccountXmlSerializer(BankAccountSerializeFactory bankAccountSerializeFactory)
+    {
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
+    }
 
     public String serializeAll(List<BankAccount> bankAccounts)
     {

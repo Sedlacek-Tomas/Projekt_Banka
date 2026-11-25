@@ -1,5 +1,6 @@
 package accounts;
 
+import di.Container;
 import notifier.ConsoleNotifierService;
 import notifier.NotifierService;
 import person.AccountOwner;
@@ -15,8 +16,6 @@ public abstract class BankAccount {
     private String accountNumber;
 
     private double balance;
-
-    private NotifierService notifierService = new ConsoleNotifierService();
 
     public BankAccount(String uuid, AccountOwner accountOwner, String accountNumber) {
         this.uuid = uuid;

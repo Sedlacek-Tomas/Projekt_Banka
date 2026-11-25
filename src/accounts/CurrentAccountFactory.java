@@ -6,10 +6,14 @@ import person.AccountOwner;
 import java.util.UUID;
 
 public class CurrentAccountFactory {
+    private final AccountNumberGeneratorService accountNumberGeneratorService;
+    public CurrentAccountFactory(AccountNumberGeneratorService accountNumberGeneratorService)
+    {
+        this.accountNumberGeneratorService = accountNumberGeneratorService;
+    }
 
     public CurrentAccount createCurrentAccount(AccountOwner accountOwner, double balance)
     {
-        AccountNumberGeneratorService accountNumberGeneratorService = new AccountNumberGeneratorService();
 
         String uuid = UUID.randomUUID().toString();
         String accountNumber = accountNumberGeneratorService.generate();

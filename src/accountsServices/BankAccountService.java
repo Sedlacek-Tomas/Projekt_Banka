@@ -7,10 +7,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BankAccountService implements IBankAccountService {
-    BusinessAccountFactory businessAccountFactory = new BusinessAccountFactory();
-    CurrentAccountFactory currentAccountFactory = new CurrentAccountFactory();
-    SavingAccountFactory savingAccountFactory = new SavingAccountFactory();
-    StudentAccountFactory studentAccountFactory = new StudentAccountFactory();
+    BusinessAccountFactory businessAccountFactory;
+    CurrentAccountFactory currentAccountFactory;
+    SavingAccountFactory savingAccountFactory;
+    StudentAccountFactory studentAccountFactory;
+
+    public BankAccountService(BusinessAccountFactory businessAccountFactory, CurrentAccountFactory currentAccountFactory, SavingAccountFactory savingAccountFactory, StudentAccountFactory studentAccountFactory)
+    {
+        this.businessAccountFactory = businessAccountFactory;
+        this.currentAccountFactory = currentAccountFactory;
+        this.savingAccountFactory = savingAccountFactory;
+        this.studentAccountFactory = studentAccountFactory;
+    }
 
     private List<BankAccount> bankAccounts = new ArrayList<>();
 

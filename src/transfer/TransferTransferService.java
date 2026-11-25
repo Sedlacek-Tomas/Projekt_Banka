@@ -3,6 +3,7 @@ package transfer;
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
+import di.Container;
 import transaction.Transaction;
 import transaction.TransactionFactory;
 import transaction.TransactionStatus;
@@ -11,11 +12,19 @@ import transaction.TransactionType;
 public class TransferTransferService {
 
     private static final double BUSINESS_ACCOUNT_SERVICE_FEE = 0.03;
-    private final TransferLoggerService transferLoggerService;
-    private final TransactionFactory transactionFactory = new TransactionFactory();
 
-    public TransferTransferService(TransferLoggerService transferLoggerService) {
+    private final TransferLoggerService transferLoggerService;
+    private final TransactionFactory transactionFactory;
+    private final GetWithdrawLimitService getWithdrawLimitService;
+
+    public TransferTransferService(
+            TransferLoggerService transferLoggerService,
+            TransactionFactory transactionFactory,
+            GetWithdrawLimitService getWithdrawLimitService) {
+
         this.transferLoggerService = transferLoggerService;
+        this.transactionFactory = transactionFactory;
+        this.getWithdrawLimitService = getWithdrawLimitService;
     }
     public void transfer(BankAccount sourceAccount, BankAccount targetAccount, double amount)
     {
@@ -40,7 +49,6 @@ public class TransferTransferService {
                 double transferFee = newBalanceSourceAccount*BUSINESS_ACCOUNT_SERVICE_FEE;
                 newBalanceTargetAccount-=transferFee;
             }
-        GetWithdrawLimitService getWithdrawLimitService = new GetWithdrawLimitService();
         if(newBalanceSourceAccount < getWithdrawLimitService.getLimit(sourceAccount))
         {
             logTransaction(sourceAccount, targetAccount, amount, TransactionStatus.FAILED);
