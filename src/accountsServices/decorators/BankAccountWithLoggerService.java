@@ -4,6 +4,7 @@ import accounts.BankAccount;
 import accountsServices.IBankAccountService;
 import person.AccountOwner;
 
+import currency.Currency;
 import java.util.List;
 
 public class BankAccountWithLoggerService implements IBankAccountService {
@@ -15,27 +16,27 @@ public class BankAccountWithLoggerService implements IBankAccountService {
     }
 
     @Override
-    public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance){
+    public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance, Currency currency){
         logStart();
-        BankAccount bankAccount = this.bankAccountService.createCurrentBankAccount(accountOwner, balance);
+        BankAccount bankAccount = this.bankAccountService.createCurrentBankAccount(accountOwner, balance, currency);
         logEnd();
 
         return bankAccount;
     }
 
     @Override
-    public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance){
+    public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance, Currency currency){
         logStart();
-        BankAccount bankAccount = this.bankAccountService.createSavingBankAccount(accountOwner, balance);
+        BankAccount bankAccount = this.bankAccountService.createSavingBankAccount(accountOwner, balance, currency);
         logEnd();
 
         return bankAccount;
     }
 
     @Override
-    public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance){
+    public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance, Currency currency){
         logStart();
-        BankAccount bankAccount = this.bankAccountService.createBusinessBankAccount(accountOwner, balance);
+        BankAccount bankAccount = this.bankAccountService.createBusinessBankAccount(accountOwner, balance, currency);
         logEnd();
 
         return bankAccount;
@@ -44,9 +45,9 @@ public class BankAccountWithLoggerService implements IBankAccountService {
 
 
     @Override
-    public BankAccount createStudentBankAccount(AccountOwner accountOwner, String school, double balance){
+    public BankAccount createStudentBankAccount(AccountOwner accountOwner, String school, double balance, Currency currency){
         logStart();
-        BankAccount bankAccount = this.bankAccountService.createStudentBankAccount(accountOwner, school, balance);
+        BankAccount bankAccount = this.bankAccountService.createStudentBankAccount(accountOwner, school, balance, currency);
         logEnd();
 
         return bankAccount;

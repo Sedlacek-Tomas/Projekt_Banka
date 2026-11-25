@@ -9,6 +9,7 @@ import transaction.TransactionFactory;
 import transaction.TransactionStatus;
 import transaction.TransactionType;
 
+
 public class TransferTransferService {
 
     private static final double BUSINESS_ACCOUNT_SERVICE_FEE = 0.03;
@@ -37,16 +38,16 @@ public class TransferTransferService {
         if(targetAccount == null) {
             logTransaction(sourceAccount, targetAccount, amount, TransactionStatus.FAILED);
             throw new IllegalArgumentException("Target account cannot be null");}
-        if(amount < 0) {
+        if(amount <= 0) {
             logTransaction(sourceAccount, targetAccount, amount, TransactionStatus.FAILED);
             throw new IllegalArgumentException("Ammount cannot be lower or equal to 0.");}
 
-            double newBalanceSourceAccount = sourceAccount.getBalance() - amount;
-            double newBalanceTargetAccount = targetAccount.getBalance() + amount;
+        double newBalanceSourceAccount = sourceAccount.getBalance() - amount;
+        double newBalanceTargetAccount = targetAccount.getBalance() + amount;
 
             if(sourceAccount instanceof BusinessAccount)
             {
-                double transferFee = newBalanceSourceAccount*BUSINESS_ACCOUNT_SERVICE_FEE;
+                double transferFee =  amount*BUSINESS_ACCOUNT_SERVICE_FEE;
                 newBalanceTargetAccount-=transferFee;
             }
         if(newBalanceSourceAccount < getWithdrawLimitService.getLimit(sourceAccount))

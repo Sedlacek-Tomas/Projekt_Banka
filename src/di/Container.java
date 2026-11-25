@@ -7,6 +7,7 @@ import accountsServices.BankAccountService;
 import accountsServices.IBankAccountService;
 import accountsServices.decorators.BankAccountWithLoggerService;
 import accountsServices.decorators.BankAccountWithLoggerWithTimeService;
+import currency.CurrencyExchangeService;
 import notifier.ConsoleNotifierService;
 import notifier.EmailNotifierService;
 import notifier.NotifierService;
@@ -39,6 +40,8 @@ public class Container {
     public ConsoleNotifierService consoleNotifierService = new ConsoleNotifierService();
     public EmailNotifierService emailNotifierService = new EmailNotifierService();
 
+    public CurrencyExchangeService currencyExchangeService = new CurrencyExchangeService();
+
     public TransactionFactory transactionFactory = new TransactionFactory();
 
     public TransferLoggerService transferLoggerService = new TransferLoggerService();
@@ -55,10 +58,12 @@ public class Container {
     public WithdrawTransferService withdrawTransferService =
             new WithdrawTransferService(transferLoggerService, transactionFactory, getWithdrawLimitService);
 
-public BankAccountSerialize bankAccountSerialize = new BankAccountSerialize();
+    public BankAccountSerialize bankAccountSerialize = new BankAccountSerialize();
     public BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory(bankAccountSerialize);
     public BankAccountSerializer bankAccountJacksonSerializer = new BankAccountJacksonSerializer(bankAccountSerializeFactory);
     public BankAccountSerializer bankAccountGsonSerializer = new BankAccountGsonSerializer(bankAccountSerializeFactory);
+
+
 
 
 

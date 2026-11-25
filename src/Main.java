@@ -4,6 +4,7 @@ import accountsServices.BankAccountService;
 import accountsServices.IBankAccountService;
 import accountsServices.decorators.BankAccountWithLoggerService;
 import accountsServices.decorators.BankAccountWithLoggerWithTimeService;
+import currency.CurrencyExchangeService;
 import di.Container;
 import di.ContainerFactory;
 import notifier.ConsoleNotifierService;
@@ -13,6 +14,13 @@ import transfer.TransferLoggerService;
 import transfer.DepositTransferService;
 import transfer.TransferTransferService;
 import transfer.WithdrawTransferService;
+
+import static currency.Currency.CZK;
+import static currency.Currency.EUR;
+import static currency.Currency.USD;
+import static currency.Currency.GBP;
+
+import currency.Currency;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -32,6 +40,8 @@ void main() {
     IBankAccountService bankAccountWithLoggerWithTimeService = container.bankAccountWithLoggerWithTimeService;
     IBankAccountService bankAccountWithLoggerAndTimeLoggerService = container.bankAccountWithLoggerAndTimeLoggerService;
 
+    CurrencyExchangeService currencyExchangeService = container.currencyExchangeService;
+
     ConsoleNotifierService notifierService = container.consoleNotifierService;
     TransferLoggerService transferLoggerService = container.transferLoggerService;
 
@@ -40,16 +50,16 @@ void main() {
     TransferTransferService transferTransferService = container.transferTransferService;
 
     notifierService.notify("ORIGINAL");
-    BankAccount bankAccount = container.bankAccountService.createCurrentBankAccount(accountOwner, 500);
+    BankAccount bankAccount = container.bankAccountService.createCurrentBankAccount(accountOwner, 500, CZK);
     notifierService.notify("======");
     notifierService.notify("LOGGER");
-    BankAccount studentAccount = container.bankAccountService.createStudentBankAccount(accountOwner, "DELTA", 500);
+    BankAccount studentAccount = container.bankAccountService.createStudentBankAccount(accountOwner, "DELTA", 500, EUR);
     notifierService.notify("======");
     notifierService.notify("TIME");
-    BankAccount savingAccount = container.bankAccountService.createSavingBankAccount(accountOwner, 500);
+    BankAccount savingAccount = container.bankAccountService.createSavingBankAccount(accountOwner, 500, USD);
     notifierService.notify("======");
     notifierService.notify("ALL");
-    BankAccount businessAccount = container.bankAccountService.createBusinessBankAccount(accountOwner, 500);
+    BankAccount businessAccount = container.bankAccountService.createBusinessBankAccount(accountOwner, 500, CZK);
     notifierService.notify("======");
 
 
@@ -70,27 +80,27 @@ void main() {
 
     notifierService.notify("Stav účtů před převody.");
     notifierService.notify("studentAccount.");
-    printBalance(studentAccount);
+    printBalance(studentAccount, currencyExchangeService);
     notifierService.notify("businessAccount.");
-    printBalance(businessAccount);
+    printBalance(businessAccount, currencyExchangeService);
 
     transferTransferService.transfer(studentAccount, businessAccount, 500);
 
     notifierService.notify("Stav účtů po převodech.");
 
     notifierService.notify("studentAccount.");
-    printBalance(studentAccount);
+    printBalance(studentAccount, currencyExchangeService);
     notifierService.notify("businessAccount.");
-    printBalance(businessAccount);
+    printBalance(businessAccount, currencyExchangeService);
 
     transferTransferService.transfer(businessAccount, studentAccount, 500);
 
     notifierService.notify("Stav účtů po převodech.");
 
     notifierService.notify("studentAccount.");
-    printBalance(studentAccount);
+    printBalance(studentAccount, currencyExchangeService);
     notifierService.notify("businessAccount.");
-    printBalance(businessAccount);
+    printBalance(businessAccount, currencyExchangeService);
 
     notifierService.notify("Vložení a vybrání z účtů.");
     withdrawTransferService.withdraw(businessAccount, 100);
@@ -115,8 +125,34 @@ void main() {
     IO.println(bankAccountJSON);
     IO.println(bankAccountJSONlAll);
 
+    notifierService.notify("Převody");
+
+    double convertedAmount = currencyExchangeService.convert(
+            500,
+            Currency.EUR,
+            Currency.USD
+    );
+
+    IO.println("500 EUR = " + convertedAmount + " USD");
+
+    transferTransferService.transfer(
+            studentAccount,
+            businessAccount,
+            100
+    );
 }
 
-private static void printBalance(BankAccount bankAccount){
-    IO.println(bankAccount.getBalance());
+private static void printBalance(BankAccount bankAccount, CurrencyExchangeService currencyExchangeService) {
+
+    double balance = bankAccount.getBalance();
+    Currency accountCurrency = bankAccount.getCurrency();
+
+    double convertedBalance = currencyExchangeService.convert(
+            balance,
+            accountCurrency,
+            Currency.USD
+    );
+
+    IO.println("Zůstatek: " + balance + " " + accountCurrency);
+    IO.println("Přepočet na USD: " + convertedBalance + " USD");
 }

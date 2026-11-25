@@ -4,6 +4,7 @@ import accountsServices.AccountNumberGeneratorService;
 import di.Container;
 import person.AccountOwner;
 
+import currency.Currency;
 import java.util.UUID;
 
 public class SavingAccountFactory {
@@ -13,11 +14,11 @@ public class SavingAccountFactory {
         this.accountNumberGeneratorService = accountNumberGeneratorService;
     }
 
-    public SavingAccount createSavingAccount (AccountOwner accountOwner, double balance)
+    public SavingAccount createSavingAccount (AccountOwner accountOwner, double balance, Currency currency)
     {
         String uuid = UUID.randomUUID().toString();
         String accountNumber = accountNumberGeneratorService.generate();
 
-        return new SavingAccount(uuid, accountOwner, accountNumber, balance);
+        return new SavingAccount(uuid, accountOwner, accountNumber, balance, currency);
     }
 }

@@ -1,4 +1,8 @@
-﻿package currency;
+package currency;
 
-public class Currency {
+public enum Currency {
+    CZK,
+    EUR,
+    USD,
+    GBP
 }

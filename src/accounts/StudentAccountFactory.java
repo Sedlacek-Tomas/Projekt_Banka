@@ -4,6 +4,7 @@ import accountsServices.AccountNumberGeneratorService;
 import di.Container;
 import person.AccountOwner;
 
+import currency.Currency;
 import java.util.UUID;
 
 public class StudentAccountFactory {
@@ -14,13 +15,13 @@ public class StudentAccountFactory {
         this.accountNumberGeneratorService = accountNumberGeneratorService;
     }
 
-    public StudentAccount createStudentAccount(AccountOwner accountOwner,String schoolName, double balance)
+    public StudentAccount createStudentAccount(AccountOwner accountOwner, String schoolName, double balance, Currency currency)
     {
 
         String uuid = UUID.randomUUID().toString();
         String accountNumber = accountNumberGeneratorService.generate();
 
 
-        return new StudentAccount(uuid, accountOwner, accountNumber, balance, schoolName);
+        return new StudentAccount(uuid, accountOwner, accountNumber, balance, schoolName, currency);
     }
 }

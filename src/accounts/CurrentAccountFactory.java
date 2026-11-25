@@ -3,6 +3,7 @@ package accounts;
 import accountsServices.AccountNumberGeneratorService;
 import person.AccountOwner;
 
+import currency.Currency;
 import java.util.UUID;
 
 public class CurrentAccountFactory {
@@ -12,12 +13,12 @@ public class CurrentAccountFactory {
         this.accountNumberGeneratorService = accountNumberGeneratorService;
     }
 
-    public CurrentAccount createCurrentAccount(AccountOwner accountOwner, double balance)
+    public CurrentAccount createCurrentAccount(AccountOwner accountOwner, double balance, Currency currency)
     {
 
         String uuid = UUID.randomUUID().toString();
         String accountNumber = accountNumberGeneratorService.generate();
 
-        return new CurrentAccount(uuid, accountOwner, accountNumber, balance);
+        return new CurrentAccount(uuid, accountOwner, accountNumber, balance, currency);
     }
 }
