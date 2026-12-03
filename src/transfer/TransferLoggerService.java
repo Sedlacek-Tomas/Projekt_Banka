@@ -1,9 +1,11 @@
 package transfer;
 
+import com.google.inject.Singleton;
 import transaction.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;
+@Singleton
 
 public class TransferLoggerService {
 

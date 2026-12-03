@@ -1,6 +1,7 @@
 import accounts.*;
 import accounts.serialization.*;
 import accountsServices.IBankAccountService;
+import accountsServices.InterestGateService;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 import currency.CurrencyExchangeService;
@@ -11,6 +12,9 @@ import transfer.TransferLoggerService;
 import transfer.DepositTransferService;
 import transfer.TransferTransferService;
 import transfer.WithdrawTransferService;
+import com.coreoz.wisp.Scheduler;
+import com.coreoz.wisp.schedule.Schedules;
+import java.time.Duration;
 
 import static currency.Currency.CZK;
 import static currency.Currency.EUR;
@@ -45,6 +49,9 @@ public class App {
 
     @Inject
     TransferLoggerService transferLoggerService;
+
+    @Inject
+    InterestGateService interestGateService;
 
     @Inject
     @Named("plain")
@@ -95,12 +102,6 @@ public class App {
         BankAccount businessAccount = this.bankAccountService.createBusinessBankAccount(accountOwner, 500, CZK);
         notifierService.notify("======");
 
-
-        for (BankAccount account: bankAccountService.getBankAccounts()){
-            if(account instanceof InterestPoint) {
-                ((InterestPoint)account).calculateInterest();
-            }
-        }
 
         for (BankAccount account: bankAccountService.getBankAccounts()){
             if(account instanceof  StudentAccount) {
@@ -173,6 +174,25 @@ public class App {
                 businessAccount,
                 100
         );
+
+
+        Scheduler scheduler = new Scheduler();
+
+        scheduler.schedule(
+                "Saving account interest",
+                () -> {
+                    interestGateService.addInterest();
+
+                    notifierService.notify("Úrok byl připsán na účet.");
+
+                    printBalance(savingAccount, currencyExchangeService);
+                },
+                Schedules.afterInitialDelay(
+                        Schedules.fixedDelaySchedule(Duration.ofSeconds(60)),
+                        Duration.ZERO
+                )
+        );
+
     }
 
     private static void printBalance(BankAccount bankAccount, CurrencyExchangeService currencyExchangeService) {

@@ -2,12 +2,14 @@ package accountsServices;
 
 import accounts.*;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import person.AccountOwner;
 
 import java.util.ArrayList;
 import currency.Currency;
 import java.util.List;
 
+@Singleton
 public class BankAccountService implements IBankAccountService {
     @Inject
     BusinessAccountFactory businessAccountFactory;
