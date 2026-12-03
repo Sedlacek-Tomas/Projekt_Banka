@@ -1,12 +1,7 @@
 package accounts;
 
 import currency.Currency;
-import di.Container;
-import notifier.ConsoleNotifierService;
-import notifier.NotifierService;
 import person.AccountOwner;
-
-import java.util.UUID;
 
 public abstract class BankAccount {
 

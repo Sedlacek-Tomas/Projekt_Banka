@@ -3,8 +3,6 @@ package transfer;
 import accounts.BankAccount;
 import accounts.StudentAccount;
 import com.google.inject.Inject;
-import di.Container;
-import notifier.ConsoleNotifierService;
 import transaction.TransactionFactory;
 import transaction.TransactionStatus;
 import transaction.TransactionType;

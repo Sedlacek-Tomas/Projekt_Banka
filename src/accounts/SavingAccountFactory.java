@@ -2,7 +2,6 @@ package accounts;
 
 import accountsServices.AccountNumberGeneratorService;
 import com.google.inject.Inject;
-import di.Container;
 import person.AccountOwner;
 
 import currency.Currency;

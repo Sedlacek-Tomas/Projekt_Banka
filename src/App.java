@@ -1,18 +1,11 @@
 import accounts.*;
 import accounts.serialization.*;
-import accountsServices.BankAccountService;
 import accountsServices.IBankAccountService;
-import accountsServices.decorators.BankAccountWithLoggerService;
-import accountsServices.decorators.BankAccountWithLoggerWithTimeService;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 import currency.CurrencyExchangeService;
-import di.Container;
-import di.ContainerFactory;
 import notifier.ConsoleNotifierService;
-import notifier.NotifierService;
 import person.AccountOwner;
-import person.AccountOwnerFactory;
 import person.personServices.AccountOwnerService;
 import transfer.TransferLoggerService;
 import transfer.DepositTransferService;
@@ -22,7 +15,6 @@ import transfer.WithdrawTransferService;
 import static currency.Currency.CZK;
 import static currency.Currency.EUR;
 import static currency.Currency.USD;
-import static currency.Currency.GBP;
 
 import currency.Currency;
 public class App {
