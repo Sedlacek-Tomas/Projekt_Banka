@@ -1,6 +1,7 @@
 package accountsServices;
 
 import accounts.*;
+import com.google.inject.Inject;
 import person.AccountOwner;
 
 import java.util.ArrayList;
@@ -8,18 +9,15 @@ import currency.Currency;
 import java.util.List;
 
 public class BankAccountService implements IBankAccountService {
+    @Inject
     BusinessAccountFactory businessAccountFactory;
+    @Inject
     CurrentAccountFactory currentAccountFactory;
+    @Inject
     SavingAccountFactory savingAccountFactory;
+    @Inject
     StudentAccountFactory studentAccountFactory;
 
-    public BankAccountService(BusinessAccountFactory businessAccountFactory, CurrentAccountFactory currentAccountFactory, SavingAccountFactory savingAccountFactory, StudentAccountFactory studentAccountFactory)
-    {
-        this.businessAccountFactory = businessAccountFactory;
-        this.currentAccountFactory = currentAccountFactory;
-        this.savingAccountFactory = savingAccountFactory;
-        this.studentAccountFactory = studentAccountFactory;
-    }
 
     private List<BankAccount> bankAccounts = new ArrayList<>();
 

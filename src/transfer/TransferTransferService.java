@@ -3,6 +3,7 @@ package transfer;
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
+import com.google.inject.Inject;
 import di.Container;
 import transaction.Transaction;
 import transaction.TransactionFactory;
@@ -14,19 +15,12 @@ public class TransferTransferService {
 
     private static final double BUSINESS_ACCOUNT_SERVICE_FEE = 0.03;
 
-    private final TransferLoggerService transferLoggerService;
-    private final TransactionFactory transactionFactory;
-    private final GetWithdrawLimitService getWithdrawLimitService;
-
-    public TransferTransferService(
-            TransferLoggerService transferLoggerService,
-            TransactionFactory transactionFactory,
-            GetWithdrawLimitService getWithdrawLimitService) {
-
-        this.transferLoggerService = transferLoggerService;
-        this.transactionFactory = transactionFactory;
-        this.getWithdrawLimitService = getWithdrawLimitService;
-    }
+    @Inject
+    private TransferLoggerService transferLoggerService;
+    @Inject
+    private TransactionFactory transactionFactory;
+    @Inject
+    private GetWithdrawLimitService getWithdrawLimitService;
     public void transfer(BankAccount sourceAccount, BankAccount targetAccount, double amount)
     {
         if(sourceAccount == targetAccount) {

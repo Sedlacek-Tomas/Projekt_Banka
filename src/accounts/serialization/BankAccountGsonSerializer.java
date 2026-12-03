@@ -2,6 +2,7 @@ package accounts.serialization;
 
 import accounts.BankAccount;
 import com.google.gson.Gson;
+import com.google.inject.Inject;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -9,13 +10,9 @@ import java.util.List;
 public class BankAccountGsonSerializer implements BankAccountSerializer{
 
     Gson gson = new Gson();
+    @Inject
 
     BankAccountSerializeFactory bankAccountSerializeFactory;
-
-    public BankAccountGsonSerializer(BankAccountSerializeFactory bankAccountSerializeFactory)
-    {
-        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
-    }
 
     public String serializeAll(List<BankAccount> bankAccounts) {
         List<BankAccountSerialize> bankAccountSerialize = new LinkedList<>();

@@ -1,14 +1,12 @@
 package accounts.serialization;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
 
 public class BankAccountSerializeFactory {
-    private final BankAccountSerialize bankAccountSerialize;
+    @Inject
+    private BankAccountSerialize bankAccountSerialize;
 
-    public BankAccountSerializeFactory(BankAccountSerialize bankAccountSerialize)
-    {
-        this.bankAccountSerialize = bankAccountSerialize;
-    }
 
     public BankAccountSerialize createBankAccountSerialize(BankAccount bankAccount) {
         BankAccountSerialize bankAccountSerialize = new BankAccountSerialize();

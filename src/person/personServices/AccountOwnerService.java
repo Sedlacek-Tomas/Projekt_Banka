@@ -1,5 +1,6 @@
 package person.personServices;
 
+import com.google.inject.Inject;
 import person.AccountOwner;
 import person.AccountOwnerFactory;
 
@@ -9,11 +10,8 @@ import java.util.UUID;
 
 public class AccountOwnerService {
 
+    @Inject
     AccountOwnerFactory accountOwnerFactory;
-
-    public AccountOwnerService(AccountOwnerFactory accountOwnerFactory) {
-        this.accountOwnerFactory = accountOwnerFactory;
-    }
 
     List<AccountOwner> accountOwners = new LinkedList<>();
 

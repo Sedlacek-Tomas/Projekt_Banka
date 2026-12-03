@@ -1,23 +1,21 @@
 package accounts;
 
 import accountsServices.AccountNumberGeneratorService;
+import com.google.inject.Inject;
 import person.AccountOwner;
 
 import currency.Currency;
 import java.util.UUID;
 
 public class CurrentAccountFactory {
-    private final AccountNumberGeneratorService accountNumberGeneratorService;
-    public CurrentAccountFactory(AccountNumberGeneratorService accountNumberGeneratorService)
-    {
-        this.accountNumberGeneratorService = accountNumberGeneratorService;
-    }
+    @Inject
+    private AccountNumberGeneratorService accountNumberGeneratorService;
 
     public CurrentAccount createCurrentAccount(AccountOwner accountOwner, double balance, Currency currency)
     {
 
         String uuid = UUID.randomUUID().toString();
-        String accountNumber = accountNumberGeneratorService.generate();
+        String accountNumber = this.accountNumberGeneratorService.generate();
 
         return new CurrentAccount(uuid, accountOwner, accountNumber, balance, currency);
     }
