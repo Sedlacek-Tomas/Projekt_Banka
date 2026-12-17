@@ -6,8 +6,14 @@ import com.google.inject.Inject;
 import com.google.inject.name.Named;
 import currency.CurrencyExchangeService;
 import notifier.ConsoleNotifierService;
+import observer.Listener.LargeTransactionListener;
+import observer.Listener.NotifierListener;
+import observer.Listener.TransactionLogListener;
+import observer.TransactionEvent;
+import observer.TransferService;
 import person.AccountOwner;
 import person.personServices.AccountOwnerService;
+import transaction.TransactionType;
 import transfer.TransferLoggerService;
 import transfer.DepositTransferService;
 import transfer.TransferTransferService;
@@ -69,6 +75,10 @@ public class App {
     @Named("loggerAndTime")
     private IBankAccountService bankAccountWithLoggerAndTimeLoggerService;
 
+    @Inject
+    private TransferService transferService;
+
+
     public void run()
     {
         AccountOwner accountOwner = this.accountOwnerService.createAccountOwner("Tomas", "Sedlacek");
@@ -88,6 +98,12 @@ public class App {
         DepositTransferService depositTransferService = this.depositTransferService;
         WithdrawTransferService withdrawTransferService = this.withdrawTransferService;
         TransferTransferService transferTransferService = this.transferTransferService;
+
+
+        TransferService transferService = this.transferService;
+        transferService.subscribe(new TransactionLogListener());
+        transferService.subscribe(new LargeTransactionListener(100));
+        transferService.subscribe(new NotifierListener());
 
         notifierService.notify("ORIGINAL");
         BankAccount bankAccount = this.bankAccountService.createCurrentBankAccount(accountOwner, 500, CZK);
@@ -119,6 +135,7 @@ public class App {
         printBalance(businessAccount, currencyExchangeService);
 
         transferTransferService.transfer(studentAccount, businessAccount, 500);
+        //transferService.transfer(studentAccount, businessAccount, 500);
 
         notifierService.notify("Stav účtů po převodech.");
 

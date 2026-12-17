@@ -4,6 +4,7 @@ import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
 import com.google.inject.Inject;
+import observer.TransactionEvent;
 import transaction.Transaction;
 import transaction.TransactionFactory;
 import transaction.TransactionStatus;
